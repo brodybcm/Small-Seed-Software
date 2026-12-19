@@ -111,7 +111,7 @@ details p{margin:-.15rem 0 1.7rem 3rem;max-width:34em}
  .mast .actions.reach .button{flex-direction:row;gap:.6rem}
 }
 @media(max-width:18em){
- .actions.reach{grid-template-columns:1fr}
+ .contact .actions.reach{grid-template-columns:1fr}
  .actions.reach .button{flex-direction:row}
 }
 .contact .button{background:#d4f399;color:var(--ink);border-color:#d4f399}
