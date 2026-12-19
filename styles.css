@@ -89,13 +89,32 @@ details p{margin:-.15rem 0 1.7rem 3rem;max-width:34em}
 .inline-link:hover{text-decoration:none}
 .contact,footer{background:var(--ink);color:var(--cream)}
 .contact{padding-block:clamp(3.5rem,6.5vw,7.5rem)}
-.contact-row,.phone,footer .wrap{display:flex;align-items:center;justify-content:space-between}
-.contact-row{gap:3rem}
+.phone,footer .wrap{display:flex;align-items:center;justify-content:space-between}
+.contact-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28rem);align-items:center;gap:clamp(2rem,4vw,4rem)}
+.mast .actions.reach,.contact .actions.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;align-items:stretch}
+.actions.reach .button{min-width:0;padding-inline:.4rem;gap:.5rem}
+.mast .actions.reach{max-width:31rem}
+.mast .contact-email{display:inline-block;max-width:100%}
 .contact h2{font-size:clamp(3.6rem,6.5vw,7rem)}
 .glint{width:.43em;height:.43em;color:#ffce4d;vertical-align:top;margin:.13em 0 0 .22em}
 .contact p{color:#e0ebdc;max-width:31rem;margin-top:.9rem}
-.contact .actions{flex-wrap:nowrap}
-.contact .button{background:#d4f399;color:var(--ink);border-color:#d4f399;white-space:nowrap;min-width:10rem}
+@media(max-width:57em){
+ .contact-row{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+ .methods{width:min(100%,28rem)}
+}
+@media(max-width:32em){
+ .mast .actions.reach,.contact .actions.reach{gap:.5rem}
+ .actions.reach .button{flex-direction:column;gap:.35rem;padding:.8rem .125rem}
+}
+@media(max-width:23em){
+ .mast .actions.reach{grid-template-columns:1fr}
+ .mast .actions.reach .button{flex-direction:row;gap:.6rem}
+}
+@media(max-width:18em){
+ .actions.reach{grid-template-columns:1fr}
+ .actions.reach .button{flex-direction:row}
+}
+.contact .button{background:#d4f399;color:var(--ink);border-color:#d4f399}
 .contact .outline{background:transparent;color:var(--cream);border-color:#d4e2c9}
 .contact .button:hover{background:#f5ffdb;color:var(--ink)}
 .phone{justify-content:center;gap:.2rem;font-size:1.2rem;font-weight:600;margin-top:1rem;letter-spacing:.02em;position:relative}
@@ -105,6 +124,10 @@ details p{margin:-.15rem 0 1.7rem 3rem;max-width:34em}
 footer .wrap{border-top:1px solid #ffffff38;padding-block:2rem;gap:1.2rem}
 footer .brand{width:10rem}
 footer .wrap{font-size:.94rem}
+.footer-info{min-width:0;text-align:center}
+.footer-email{display:inline-block;max-width:100%;padding:.5rem 0;font-weight:650;color:#f5d184;text-decoration:underline;text-underline-offset:.22em}
+.footer-info span{display:block;font-size:.88rem;color:#e0ebdc}
+footer a[href="#top"]{display:inline-flex;align-items:center;min-height:2.75rem}
 footer a:hover{color:#d4f399}
 @media(min-width:104em){
  .hero-content{padding-top:6rem;padding-bottom:11rem}
@@ -132,8 +155,6 @@ footer a:hover{color:#d4f399}
  .split{grid-template-columns:35% 59%}
  .project h3{font-size:1.25rem}
  .project>p{font-size:1rem}
- .contact .button{padding-inline:1.1rem;min-width:8.2rem}
- .contact .actions{gap:.65rem}
 }
 @media(max-width:48em){
  :root{--gutter:6vw;--bar:4.8rem}
@@ -171,11 +192,7 @@ footer a:hover{color:#d4f399}
  .about-art img{width:7rem;margin-left:-.8rem}
  .about{gap:1.35rem}
  .about h2{margin-top:.5rem}
- .contact-row{flex-direction:column;align-items:flex-start;gap:1.8rem}
- .contact .button{min-width:9rem}
- .phone{justify-content:flex-start;margin-top:.55rem}
- footer .wrap{display:grid;grid-template-columns:1fr auto}
- footer span{grid-column:1/-1;grid-row:2;font-size:.88rem}
+ .phone{margin-top:.55rem}
 }
 @media(min-width:38em) and (max-width:48em){
  .scene img{width:142%;right:0;bottom:-3vw}
@@ -194,10 +211,6 @@ footer a:hover{color:#d4f399}
  .head-cta{padding:.5rem .8rem}
  summary{gap:.8rem;font-size:1.32rem}
  details p{margin-left:0}
- .phone{justify-content:center}
- .methods{width:100%}
- .contact .button{flex:1;min-width:0}
- .contact .actions{display:grid;grid-template-columns:1fr 1fr}
 }
 @media(max-width:23.6em){
  :root{--gutter:5vw}
@@ -207,7 +220,6 @@ footer a:hover{color:#d4f399}
  h1{font-size:10.1vw}
  .hero .actions{gap:.45rem}
  .hero .actions .icon{display:none}
- .contact .button{padding:.8rem .5rem}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -314,6 +326,9 @@ figcaption{margin-top:.75rem;font-size:.94rem;color:var(--body)}
 .money span{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-weight:700}
 .money input{padding-left:2.25rem}
 .calculator .actions{margin-top:1.5rem;gap:1.25rem}
+#send .actions{display:grid;max-width:28rem;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.75rem}
+#send .button{padding-inline:.35rem;gap:.4rem}
+#copy-draft{grid-column:1/-1;justify-self:start}
 .calculator .fine{margin-top:1.45rem}
 .text-btn{font-weight:690;text-decoration:underline;text-underline-offset:.25em;min-height:2.75rem}
 .text-btn:hover{color:var(--green)}
@@ -371,7 +386,6 @@ figcaption{margin-top:.75rem;font-size:.94rem;color:var(--body)}
  .cost-tile{padding:1.75rem}
  .cost-tile h3{font-size:2rem}
  .projects{gap:2.25rem}
- .contact .actions .button{padding-inline:.35rem}
  .related h2,.offer-detail h2{font-size:2rem}
 }
 @media(max-width:23.6em){.hero .button{padding-inline:.8rem}.bar .head-cta{font-size:.91rem}}
@@ -399,30 +413,23 @@ body{overflow-wrap:anywhere}
  .hero .actions,.hero .quick-cost{max-width:45vw}
 }
 .quick-cost{margin-top:1.15rem;font-size:1rem;line-height:1.5;letter-spacing:-.01em;text-wrap:balance}
-.quick-cost a,.about p a,.body-link,.email-address{color:#205834;font-weight:720;text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:.09em}
+.quick-cost a,.about p a,.body-link{color:#205834;font-weight:720;text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:.09em}
 .quick-cost a:hover,.about p a:hover,.body-link:hover{color:var(--ink)}
 .live-example{margin-top:.85rem}
-.email-address{color:#d4f399;display:block;text-align:center;margin-top:.9rem}
-.contact-row,.contact .actions,.phone,footer .wrap,.related{flex-wrap:wrap}
+.phone,footer .wrap,.related{flex-wrap:wrap}
 .methods,.methods .actions,.contact .button,.button,.bar nav,.work-demo>*,.paired>*,.case-grid>*,.calculator>*,.split>*,.offer-detail>*,.projects>*,.steps>*,.offers a span,.field input,.field select,.field textarea,.pick,.money,.actions{max-width:100%;min-width:0}
 .button,.contact .button{white-space:normal;text-align:center}
-.contact .button{min-width:min(10rem,100%)}
 .phone small{width:100%}
-.contact .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.6rem,100%),1fr))}
-.methods{width:min(100%,21rem)}
 footer .brand{max-width:100%}
 @media(max-width:48em){
  .bar{min-height:clamp(4.5rem,20vw,5rem)}
  .hero-content>*{max-width:100%;min-width:0}
  .hero .actions{flex-wrap:wrap}
- .contact .actions{grid-template-columns:repeat(auto-fit,minmax(min(8.3rem,100%),1fr))}
- .contact .button{min-width:0}
- .methods{width:min(100%,24rem)}
  .quick-cost{font-size:.97rem;margin-top:1rem}
  .contact h2{font-size:clamp(2.25rem,11.8vw,3.6rem)}
  .split h2,.cost-tile h3,.offer-detail h2,.calculator h2,.related h2,.case-grid h2,.readable h2,.work-demo h2,.work-head h2{font-size:clamp(1.72rem,7.7vw,2.6rem)}
- footer .wrap{display:flex;gap:1rem 1.4rem}
- footer span{order:3;flex-basis:100%}
+ footer .wrap{gap:1rem 1.4rem}
+ .footer-info{order:3;flex-basis:100%;text-align:left}
  .cost-tile,.result{padding:min(6vw,1.8rem)}
  .phone{font-size:min(1.18rem,6.75vw)}
  .phone button{width:clamp(44px,12vw,2.8rem)}
@@ -435,7 +442,6 @@ footer .brand{max-width:100%}
  .hero h1{font-size:clamp(2rem,10.7vw,4.5rem)}
  .mast h1{font-size:clamp(2.15rem,10vw,4rem)}
  .hero .button,.button{padding-inline:min(4vw,1.4rem)}
- .contact-row>div{width:100%;min-width:0}
  .phone small{font-size:.84em}
 }
 @media(max-width:38em){
@@ -443,7 +449,6 @@ footer .brand{max-width:100%}
  .split{grid-template-columns:minmax(0,1fr)}
  .hero h1{font-size:max(10.2vw,1.6rem)}
  .mast h1{font-size:max(10vw,1.7rem)}
- .contact .actions .button{padding-inline:.35rem}
  .hero .button{padding-inline:3.75vw}
 }
 @media(max-width:23.6em){

@@ -13,7 +13,7 @@ From the repository root, run `python3 -m http.server 8000` and open [the homepa
 - `index.html` contains the homepage.
 - `work/` contains the five case studies. The other pages live in `about/`, `services/`, `costs/` and `contact/`.
 - `styles.css` and `pine.css` control the layout and visual design.
-- `site.js`, `compare.js` and `demo.js` handle navigation, the calculator, the project summary and the sample work order. The contact planner prepares a text message for the visitor to send.
+- `site.js`, `compare.js` and `demo.js` handle navigation, the calculator, the project summary and the sample work order. The contact planner opens an email or text draft on the visitor’s device. Visitors review and send it themselves.
 - `assets/` contains the graphics, photography and self-hosted fonts. See [credits](CREDITS.md) for sources and licenses.
 
 ## Publishing
