@@ -1,6 +1,6 @@
 # Small Seed Software
 
-[Visit the website](https://brodybcm.github.io/Small-Seed-Software/)
+[Visit the website](https://smallseedsoftware.com/)
 
 Small Seed Software builds websites, brand identities and custom software for small businesses in South Georgia. This portfolio includes five local projects, a two-year website cost calculator and a contact planner.
 
@@ -18,4 +18,4 @@ From the repository root, run `python3 -m http.server 8000` and open [the homepa
 
 ## Publishing
 
-The static site is ready to serve from the repository root with GitHub Pages. Internal links use relative paths. When using a different public address, update the canonical links, Open Graph URLs, organization metadata and `sitemap.xml` to match.
+GitHub Pages serves this site from the root of `gh-pages`. Keep the `CNAME` file for `smallseedsoftware.com` in the published branch. If the domain changes, update the canonical links, Open Graph URLs, organization metadata and `sitemap.xml` together.
